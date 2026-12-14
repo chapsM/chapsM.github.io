@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Al Mumin — From Dhaka to Jubail</title>
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:-apple-system,"Segoe UI",Roboto,sans-serif;background:#f4fbf6;color:#17301f;line-height:1.65;overflow-x:hidden;transition:background 1s}
+body.rain{background:#e6edf3}body.wind{background:#eef6e9}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:1}
+.sun{position:absolute;top:-80px;right:-80px;width:260px;height:260px;border-radius:50%;background:radial-gradient(circle,#ffe9a8,#ffc94d 60%,transparent 72%);animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(1.08)}}
+.drop{position:absolute;top:-20px;width:2px;height:16px;background:rgba(70,110,160,.55);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(110vh)}}
+.leaf{position:absolute;width:12px;height:8px;background:#6faf4e;border-radius:80% 0 80% 0;animation:drift linear infinite}
+@keyframes drift{to{transform:translate(110vw,-12vh) rotate(540deg)}}
+nav{position:sticky;top:0;z-index:5;background:rgba(255,255,255,.88);backdrop-filter:blur(8px);border-bottom:1px solid #dcebe0}
+nav .in{max-width:1080px;margin:auto;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:20px}.logo span{color:#1d9d63}
+.leaf-logo{display:inline-block;font-size:22px;animation:sway 2.6s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(16deg) translateY(-3px)}}
+nav a{color:#17301f;text-decoration:none;margin-left:18px;font-weight:600;font-size:15px}
+.wx button{border:1.5px solid #1d9d63;background:#fff;color:#147a4b;border-radius:999px;padding:6px 13px;font-weight:700;cursor:pointer;margin-left:6px}
+.wx button.active{background:#1d9d63;color:#fff}
+.wrap{max-width:1080px;margin:auto;padding:0 22px;position:relative;z-index:2}
+.hero{padding:70px 0 56px;display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:center}
+.badge{display:inline-block;background:#dcf5e6;color:#147a4b;font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+h1{font-size:clamp(36px,6vw,58px);line-height:1.12;margin:18px 0}
+h1 em{color:#1d9d63;font-style:normal}
+.lead{color:#4c6355;font-size:18px}
+.btn{display:inline-block;background:#1d9d63;color:#fff;padding:13px 26px;border-radius:999px;text-decoration:none;font-weight:700;margin:18px 10px 0 0;box-shadow:0 10px 24px rgba(29,157,99,.35);transition:.25s}
+.btn:hover{transform:translateY(-3px)}
+.btn.ghost{background:#fff;color:#147a4b;border:1.5px solid #bfe6d0;box-shadow:none}
+.hero img{width:100%;max-width:380px;aspect-ratio:1;object-fit:cover;border-radius:28px;box-shadow:0 24px 50px rgba(20,60,35,.25);justify-self:center}
+section{padding:56px 0}
+h2{font-size:clamp(28px,4.5vw,40px);text-align:center;margin:0 0 10px}
+.sub{text-align:center;color:#4c6355;max-width:620px;margin:0 auto 36px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:20px}
+.card{background:#fff;border-radius:20px;padding:28px;box-shadow:0 8px 28px rgba(20,60,35,.08);transition:transform .35s cubic-bezier(.34,1.56,.64,1),box-shadow .35s}
+.card:hover{transform:translateY(-10px) scale(1.02);box-shadow:0 22px 44px rgba(20,60,35,.16)}
+.icon{width:58px;height:58px;border-radius:16px;background:linear-gradient(135deg,#dcf5e6,#b8ecc9);display:grid;place-items:center;font-size:30px;margin-bottom:16px;animation:bob 2.4s ease-in-out infinite}
+.card:nth-child(2) .icon{animation-delay:.3s}.card:nth-child(3) .icon{animation-delay:.6s}.card:nth-child(4) .icon{animation-delay:.9s}
+@keyframes bob{50%{transform:translateY(-7px) rotate(-5deg) scale(1.08)}}
+.card:hover .icon{animation:spinpop .6s ease}
+@keyframes spinpop{50%{transform:rotate(14deg) scale(1.25)}}
+.card h3{margin:0 0 8px}.card p{margin:0;color:#4c6355}
+.pop{opacity:0;transform:translateY(36px) scale(.96);transition:opacity .7s,transform .7s cubic-bezier(.34,1.56,.64,1)}
+.pop.show{opacity:1;transform:none}
+.stats{background:#123c26;color:#fff;border-radius:28px;padding:44px 28px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr));gap:24px;text-align:center}
+.stats b{font-size:42px;display:block;color:#7ee2ae}
+.stats span{color:#cfe8d8}
+.timeline{max-width:720px;margin:auto}
+.timeline div{background:#fff;border-radius:18px;padding:22px 26px;margin-bottom:16px;box-shadow:0 8px 28px rgba(20,60,35,.08)}
+.timeline p{margin:4px 0 0;color:#4c6355}
+details{background:#fff;border-radius:16px;padding:20px 24px;margin-bottom:14px;box-shadow:0 8px 28px rgba(20,60,35,.07)}
+summary{font-weight:700;cursor:pointer}
+details p{color:#4c6355;margin:12px 0 0}
+.langs{text-align:center}.langs span{display:inline-block;background:#dcf5e6;color:#147a4b;font-weight:600;padding:7px 16px;border-radius:999px;margin:5px}
+footer{text-align:center;padding:44px 20px;color:#4c6355}
+
+.themes{position:fixed;right:20px;bottom:20px;z-index:9;display:flex;gap:14px;align-items:center}
+.themes button{width:14px;will-change:transform;height:14px;border-radius:50%;border:none;cursor:pointer;padding:0;opacity:.55;transition:.25s}
+.themes button:hover{opacity:1;transform:scale(1.3)}
+.themes button.on{opacity:1;box-shadow:0 0 0 3px rgba(128,128,128,.35)}
+.orb-dark{background:#222}.orb-sand{background:#d9a441}.orb-green{background:#1d9d63}
+.themes button:hover{transform:scale(1.25)}
+body.sky{background:#eef6fd}body.sky h1 em,body.sky .logo span{color:#2b8fd9}body.sky .btn{background:#2b8fd9;box-shadow:0 10px 24px rgba(43,143,217,.35)}body.sky .badge,body.sky .langs span{background:#dceffb;color:#1c6ea8}body.sky .stats{background:#12344f}body.sky .stats b{color:#8fd0f5}
+body.sand{background:#fdf6e9}body.sand h1 em,body.sand .logo span{color:#c78f2a}body.sand .btn{background:#d9a441;box-shadow:0 10px 24px rgba(217,164,65,.35)}body.sand .badge,body.sand .langs span{background:#f7ead0;color:#9a6d1c}body.sand .stats{background:#4a3510}body.sand .stats b{color:#f2cd7e}
+body.rose{background:#fdf0f3}body.rose h1 em,body.rose .logo span{color:#d95f7a}body.rose .btn{background:#d95f7a;box-shadow:0 10px 24px rgba(217,95,122,.35)}body.rose .badge,body.rose .langs span{background:#fadfe6;color:#b03d57}body.rose .stats{background:#4a1624}body.rose .stats b{color:#f5a8bc}
+body.dark{background:#141a22;color:#e8eef4}body.dark .card,body.dark .timeline div,body.dark details{background:#1e2733;color:#e8eef4}body.dark .card p,body.dark .timeline p,body.dark details p,body.dark .lead,body.dark .sub,body.dark footer{color:#a9b8c6}body.dark nav{background:rgba(20,26,34,.9);border-color:#2a3542}body.dark nav a,body.dark .logo{color:#e8eef4}body.dark .btn.ghost{background:#1e2733;color:#7ee2ae;border-color:#2f5c42}
+@media(max-width:760px){.hero{grid-template-columns:1fr;text-align:center;padding:48px 0 40px}nav a{margin-left:10px}}
+</style></head><body>
+<div id="fx"></div>
+<nav><div class="in"><div class="logo">Al<span>Mumin</span></div>
+<div><a href="#story">Journey</a><a href="#strengths">Strengths</a><a href="#road">Road</a><a href="#faq">FAQ</a>
+<span class="leaf-logo">🍃</span></div></div></nav>
+<header class="wrap hero">
+<div><span class="badge">Dhaka → Jubail, Saudi Arabia</span>
+<h1>Offices, records, and people — <em>kept organized.</em></h1>
+<p class="lead">Front desk and housing support at ZOMCO for Aramco project teams, backed by years of documentation, customer care, and clean reporting.</p>
+<a class="btn" href="https://www.linkedin.com/in/al-mumin-jubail/">LinkedIn</a>
+<a class="btn ghost" href="https://facebook.com/AlmuminofficialC">Facebook</a>
+<a class="btn ghost" href="https://github.com/chapsM">GitHub</a></div>
+<img src="profile-photo.png" alt="Al Mumin">
+</header>
+<main class="wrap">
+<section id="strengths"><h2>Strengths</h2><p class="sub">Four things done properly, every single day.</p>
+<div class="grid">
+<div class="card pop"><div class="icon">🧭</div><h3>Calm front desk</h3><p>First face people see, first person they ask. Listening comes before solving.</p></div>
+<div class="card pop"><div class="icon">✨</div><h3>Clean records</h3><p>Files named right, reports on time, nothing lost. A thousand documents built that habit.</p></div>
+<div class="card pop"><div class="icon">🚀</div><h3>Fast with tools</h3><p>Excel, Microsoft Office, and AI tools for faster, cleaner reports.</p></div>
+<div class="card pop"><div class="icon">🗣️</div><h3>Many languages</h3><p>Help available in Bangla, English, and Hindi. Arabic is on the way.</p></div>
+</div></section>
+<section id="story"><h2>The journey</h2><p class="sub">Chittagong roots. Dhaka years spent on court files, customer calls, and shop orders — work that built accuracy and patience. Then a flight to Saudi Arabia, and a new chapter in Jubail: housing, front desk, and reports for Aramco project teams. Every stop added a skill. The direction stays the same — forward.</p>
+<div class="stats pop">
+<div><b data-n="1000">0</b><span>project personnel served</span></div>
+<div><b data-n="1000">0</b><span>court documents digitized</span></div>
+<div><b data-n="50">0</b><span>customer calls handled daily</span></div>
+<div><b data-n="4">0</b><span>roles across two countries</span></div>
+</div></section>
+<section id="road"><h2>The road so far</h2><p class="sub">Every stop taught something useful.</p>
+<div class="timeline">
+<div class="pop"><b>2026 — Jubail, Saudi Arabia</b><p>Receptionist &amp; Housing Clerk at ZOMCO. Aramco projects, working directly with the PMT, serving 1,000+ project personnel. Housing, front desk, documentation, daily reports.</p></div>
+<div class="pop"><b>Dhaka — documentation</b><p>Digital documentation at Saffron Corporation Ltd. Over 1,000 court documents digitized, transcribed, scanned, indexed, and verified — confidential work, zero shortcuts.</p></div>
+<div class="pop"><b>Dhaka — marketing &amp; e-commerce</b><p>Marketing Officer at BE ALERT LTD, Uttara — online campaigns, inquiries, follow-ups, reports. Before that, Assistant Manager at Stygen.gift, Gulshan — orders, delivery queue, listings, 50+ calls a day.</p></div>
+<div class="pop"><b>2021–2023 — Study</b><p>Diploma in Computer Science Technology at Daffodil Technical Institute. The base for everything digital since.</p></div>
+</div></section>
+<section><h2>Building now</h2><p class="sub">Stronger Excel, week by week. Arabic, word by word at work. A professional presence online — posts, profiles, and small things built with AI, this page included.</p>
+<div class="langs"><span>Bangla — native</span><span>English — very good</span><span>Hindi — fluent</span><span>Urdu — understands</span><span>Arabic — learning</span></div></section>
+<section id="faq"><h2>Questions</h2><p class="sub">Quick answers, no drama.</p>
+<details class="pop"><summary>What kind of work fits best?</summary><p>Office administration, housing operations, help desk, and documentation — anywhere accuracy and people skills matter together.</p></details>
+<details class="pop"><summary>Which tools get used daily?</summary><p>Microsoft Excel and Office, plus AI productivity tools for reports and summaries.</p></details>
+<details class="pop"><summary>Where is home base?</summary><p>Jubail, Saudi Arabia — with roots in Chittagong and work history in Dhaka, Bangladesh.</p></details>
+<details class="pop"><summary>How to connect?</summary><p>LinkedIn and Facebook links sit at the top of this page. Messages welcome.</p></details>
+</section>
+</main>
+<footer>Al Mumin · Jubail, Saudi Arabia · Simple work, done properly.</footer>
+<script>
+const fx=document.getElementById('fx');
+function setWx(w){document.body.className=w==='sun'?'':w;fx.innerHTML='';
+document.querySelectorAll('.wx button').forEach(b=>b.classList.toggle('active',b.dataset.w===w));
+if(w==='sun'){const s=document.createElement('div');s.className='sun';fx.appendChild(s);}
+if(w==='wind')for(let i=0;i<26;i++){const l=document.createElement('div');l.className='leaf';l.style.left='-30px';l.style.top=(Math.random()*90)+'vh';l.style.animationDuration=(5+Math.random()*6)+'s';l.style.animationDelay=(-Math.random()*6)+'s';fx.appendChild(l);}}
+document.querySelectorAll('.wx button').forEach(b=>b.onclick=()=>setWx(b.dataset.w));setWx('wind');
+
+const dots=[...document.querySelectorAll('.themes button')];
+addEventListener('pointermove',e=>{
+ dots.forEach(d=>{
+  const r=d.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+  const dx=e.clientX-cx,dy=e.clientY-cy,dist=Math.hypot(dx,dy),range=110;
+  if(dist<range){const pull=(1-dist/range);d.style.transform=`translate(${dx*pull*.45}px,${dy*pull*.45}px) scale(${1+pull*.7})`;d.style.opacity=1;}
+  else{d.style.transform='';d.style.opacity='';}
+ });
+});
+const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('show'),i*110);io.unobserve(e.target);
+e.target.querySelectorAll('b[data-n]').forEach(b=>{const n=+b.dataset.n;let c=0;const t=setInterval(()=>{c+=Math.ceil(n/40);if(c>=n){c=n;clearInterval(t);}b.textContent=c.toLocaleString()+(n>=50?'+':'');},30);});}}),{threshold:.18});
+document.querySelectorAll('.themes button').forEach(b=>b.onclick=()=>{document.body.className='wind '+b.dataset.t;localStorage.setItem('theme',b.dataset.t);document.querySelectorAll('.themes button').forEach(x=>x.classList.toggle('on',x===b));});const saved=localStorage.getItem('theme');document.body.className='wind '+(saved||'dark');document.querySelectorAll('.themes button').forEach(x=>x.classList.toggle('on',x.dataset.t===(saved||'dark')));
+document.querySelectorAll('.pop').forEach(el=>io.observe(el));
+</script><div class="themes"><button data-t="dark" class="orb-dark" title="Dark"></button><button data-t="sand" class="orb-sand" title="Sand"></button><button data-t="green" class="orb-green" title="Green"></button></div></body></html>
